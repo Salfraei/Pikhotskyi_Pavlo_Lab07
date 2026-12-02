@@ -1,0 +1,46 @@
+== СХЕМА ТАБЛИЦЬ ==
+SQL> SELECT name FROM sqlite_master WHERE type='table' ORDER BY name
+('alembic_version',)
+('experiments',)
+('researchers',)
+
+== FOREIGN KEY ==
+SQL> PRAGMA foreign_key_list(experiments)
+(0, 0, 'researchers', 'researcher_id', 'id', 'NO ACTION', 'RESTRICT', 'NONE')
+
+== ПОЛЯ EXPERIMENTS ==
+SQL> PRAGMA table_info(experiments)
+(0, 'id', 'INTEGER', 1, None, 1)
+(1, 'name', 'VARCHAR(200)', 1, None, 0)
+(2, 'researcher_id', 'INTEGER', 1, None, 0)
+(3, 'parameter', 'VARCHAR(80)', 1, None, 0)
+(4, 'result', 'FLOAT', 1, None, 0)
+(5, 'date', 'DATE', 1, None, 0)
+(6, 'notes', 'TEXT', 0, None, 0)
+
+== ДАНІ ДОСЛІДНИКІВ ==
+SQL> SELECT id, name FROM researchers ORDER BY id
+(1, 'Олена Коваль')
+(2, 'Ігор Мельник')
+(3, 'Ірина Бондар')
+
+== ЗВ’ЯЗОК JOIN: дослідник та експеримент ==
+SQL> SELECT e.id, e.date, r.name, e.result, e.notes FROM experiments e JOIN researchers r ON e.researcher_id=r.id ORDER BY e.date
+(1, '2026-10-01', 'Олена Коваль', 24.8, 'Калібрування')
+(3, '2026-10-02', 'Ігор Мельник', 103.5, None)
+(2, '2026-10-03', 'Олена Коваль', 27.2, None)
+(4, '2026-10-05', 'Ірина Бондар', 0.62, None)
+
+== ГРУПУВАННЯ ДАНИХ ==
+SQL> SELECT r.name, COUNT(e.id), ROUND(AVG(e.result),3) FROM researchers r LEFT JOIN experiments e ON e.researcher_id=r.id GROUP BY r.id ORDER BY r.name
+('Ігор Мельник', 1, 103.5)
+('Ірина Бондар', 1, 0.62)
+('Олена Коваль', 2, 26.0)
+
+== СТАТИСТИКА ==
+SQL> SELECT COUNT(*),ROUND(AVG(result),3),MIN(result),MAX(result) FROM experiments
+(4, 39.03, 0.62, 103.5)
+
+== СТАН МІГРАЦІЇ ==
+SQL> SELECT version_num FROM alembic_version
+('0002_notes',)

@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/Lab07_VERIFIED_2026/Lab_07
+configfile: pyproject.toml
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 35 items
+
+tests/test_database.py::test_sqlite_tables_pk_fk PASSED                  [  2%]
+tests/test_database.py::test_researcher_create_read_list_update_delete PASSED [  5%]
+tests/test_database.py::test_researcher_invalid_and_missing PASSED       [  8%]
+tests/test_database.py::test_researcher_duplicate_unique PASSED          [ 11%]
+tests/test_database.py::test_experiment_full_crud PASSED                 [ 14%]
+tests/test_database.py::test_missing_experiment_crud PASSED              [ 17%]
+tests/test_database.py::test_one_to_many_researcher PASSED               [ 20%]
+tests/test_database.py::test_researcher_delete_with_experiments_restricted PASSED [ 22%]
+tests/test_database.py::test_filter_by_researcher PASSED                 [ 25%]
+tests/test_database.py::test_range_filter[bounds0-expected0] PASSED      [ 28%]
+tests/test_database.py::test_range_filter[bounds1-expected1] PASSED      [ 31%]
+tests/test_database.py::test_range_filter[bounds2-expected2] PASSED      [ 34%]
+tests/test_database.py::test_range_filter[bounds3-expected3] PASSED      [ 37%]
+tests/test_database.py::test_range_invalid PASSED                        [ 40%]
+tests/test_database.py::test_aggregation_avg_min_max PASSED              [ 42%]
+tests/test_database.py::test_empty_aggregates PASSED                     [ 45%]
+tests/test_database.py::test_date_sorting PASSED                         [ 48%]
+tests/test_database.py::test_batch_insert_commit PASSED                  [ 51%]
+tests/test_database.py::test_batch_rollback_on_duplicate_id PASSED       [ 54%]
+tests/test_database.py::test_update_invalid_and_db_constraints PASSED    [ 57%]
+tests/test_database.py::test_sql_injection_not_executed PASSED           [ 60%]
+tests/test_database.py::test_dbapi_range_error PASSED                    [ 62%]
+tests/test_database.py::test_real_file_persists_between_engines PASSED   [ 65%]
+tests/test_database.py::test_dto_missing_name PASSED                     [ 68%]
+tests/test_database.py::test_dto_reject_non_numeric_result[nan] PASSED   [ 71%]
+tests/test_database.py::test_dto_reject_non_numeric_result[inf] PASSED   [ 74%]
+tests/test_database.py::test_dto_reject_non_numeric_result[-inf] PASSED  [ 77%]
+tests/test_database.py::test_dto_reject_non_numeric_result[1e+16] PASSED [ 80%]
+tests/test_database.py::test_dto_reject_non_numeric_result[abc] PASSED   [ 82%]
+tests/test_database.py::test_dto_reject_non_numeric_result[True] PASSED  [ 85%]
+tests/test_database.py::test_dto_bad_date PASSED                         [ 88%]
+tests/test_database.py::test_dto_bad_id PASSED                           [ 91%]
+tests/test_database.py::test_dto_bad_parameter PASSED                    [ 94%]
+tests/test_lab07_extra.py::test_foreign_keys_enabled_even_in_dbapi PASSED [ 97%]
+tests/test_lab07_extra.py::test_atomic_batch_rollback_preserves_prior_data PASSED [100%]
+
+============================== 35 passed in 0.47s ==============================

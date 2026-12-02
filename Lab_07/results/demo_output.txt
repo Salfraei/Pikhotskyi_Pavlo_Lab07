@@ -1,0 +1,20 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, Create researchers and experiments (initial schema without notes).
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_notes, Add notes to experiments per individual variant 15.
+ЛР №7 — варіант №15: результати наукових експериментів
+База даних: /mnt/data/Lab07_VERIFIED_2026/Lab_07/data/verification_lab07.sqlite3
+Дослідники: Ігор Мельник, Ірина Бондар, Олена Коваль
+Експерименти (за датою):
+  #1: 2026-10-01 | Температура зразка A | 24.8 | Олена Коваль
+  #3: 2026-10-02 | Тиск камери | 103.5 | Ігор Мельник
+  #2: 2026-10-03 | Температура зразка B | 27.2 | Олена Коваль
+  #4: 2026-10-05 | Оптична густина | 0.62 | Ірина Бондар
+Статистика: count=4, avg=39.030, min=0.62, max=103.5
+SQLAlchemy: експериментів Олени Коваль: 2
+SQLAlchemy: результат у діапазоні [20; 30]: 2
+Rollback підтверджено: IntegrityError
+Записів після rollback: 4
+DB-API, researcher=Олена Коваль: 2
+DB-API, range=[20; 30]: 2
+Міграція Alembic: 0002_notes (додано колонку notes)
